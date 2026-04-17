@@ -9,9 +9,26 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $pengaduans = Pengaduan::with(['user', 'kategori', 'tanggapan'])->latest()->get();
+        $query = Pengaduan::with(['user', 'kategori', 'tanggapan'])->latest();
+
+        // Filter berdasarkan nama siswa
+        if ($request->filled('nama')) {
+            $query->whereHas('user', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->nama . '%');
+            });
+        }
+
+        // Filter berdasarkan NIS
+        if ($request->filled('nis')) {
+            $query->whereHas('user', function ($q) use ($request) {
+                $q->where('nis', 'like', '%' . $request->nis . '%');
+            });
+        }
+
+        $pengaduans = $query->get();
+
         return view('admin.dashboard', compact('pengaduans'));
     }
 

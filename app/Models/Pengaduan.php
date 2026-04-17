@@ -19,6 +19,13 @@ class Pengaduan extends Model
         'tgl_pengaduan',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'tgl_pengaduan' => 'datetime',
+        ];
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

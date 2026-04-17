@@ -12,7 +12,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Tanggal</th>
+                        <th>Tanggal Aspirasi</th>
                         <th>Kategori</th>
                         <th>Judul</th>
                         <th>Status</th>
@@ -23,7 +23,9 @@
                 <tbody>
                     @forelse($pengaduans as $pengaduan)
                         <tr>
-                            <td>{{ $pengaduan->tgl_pengaduan }}</td>
+                            <td>
+                                {{ $pengaduan->tgl_pengaduan->format('d M Y') }}
+                            </td>
                             <td>{{ $pengaduan->kategori->nama_kategori }}</td>
                             <td>{{ $pengaduan->judul }}</td>
                             <td>

@@ -67,7 +67,7 @@
                             <div style="font-weight: 500;">{{ $item->judul }}</div>
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem;">
                                 <span class="badge badge-{{ $item->status }}" style="font-size: 0.75rem;">{{ ucfirst($item->status) }}</span>
-                                <span style="font-size: 0.75rem; color: var(--text-muted);">{{ $item->created_at->diffForHumans() }}</span>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">{{ $item->tgl_pengaduan->format('d M Y H:i') }}</span>
                             </div>
                         </div>
                     @empty
